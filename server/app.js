@@ -1,10 +1,27 @@
-// import files and packages up here
+const express = require('express');
+const morgan = require('morgan');
 
+const app = express();
+const PORT = 3000;
 
-// create your express server below
-var app;
+// import data
+const data = require('./data.json');
 
-// add your routes and middleware below
+// middleware
+app.use(morgan('dev'));
+app.use(express.static('public'));
 
-// finally export the express application
+// routes
+app.get('/data', (req, res) => {
+  res.status(200).json(data);
+});
+
+// only start server if run directly
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server is listening on port ${PORT}`);
+  });
+}
+
+// export app for testing
 module.exports = app;
